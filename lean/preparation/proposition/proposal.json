@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $h\\ge 1$, the ordinary sumset $hA$ consists of all sums of exactly $h$ elements of $A$, with repetitions allowed.",
+      "id": "ordinary-sumset",
+      "lean_fragment": "def NathansonP12.sumset (A : Finset ℤ) : ℕ → Finset ℤ\n  | 0 => {0}\n  | h + 1 => NathansonP12.sumset A h + A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compute the set $R^{\\sharp}_{\\mathbb Z}(\\ell,3)$ of all initial trajectories $(|A|,|2A|,\\ldots,|\\ell A|)$ of three-element sets $A\\subseteq\\mathbb Z$ for every integer $\\ell\\ge 4$.",
+      "id": "length-and-coordinate-domain",
+      "lean_fragment": "∀ (ℓ : ℕ), 4 ≤ ℓ → ∀ trajectory : Fin ℓ → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A single set $A$ supplies all $\\ell$ coordinates.",
+      "id": "single-realizing-triple",
+      "lean_fragment": "    (∃ A : Finset ℤ, A.card = 3 ∧\n      ∀ i : Fin ℓ, trajectory i = (NathansonP12.sumset A (i.val + 1)).card) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f_b(h)=\\binom{h+2}{2}-\\binom{\\max(0,h+2-b)}{2}.",
+      "id": "binomial-entry",
+      "lean_fragment": "def NathansonP12.trajectoryEntry (h b : ℕ) : ℕ :=\n  Nat.choose (h + 2) 2 - Nat.choose (h + 2 - b) 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R^{\\sharp}_{\\mathbb Z}(\\ell,3)\n = \\bigl\\{(f_b(1),\\ldots,f_b(\\ell))\\ \\bigm|\\ b\\in\\mathbb Z,\\ 2\\le b\\le\\ell+1\\bigr\\},",
+      "id": "exact-trajectory-range",
+      "lean_fragment": "    (∃ A : Finset ℤ, A.card = 3 ∧\n      ∀ i : Fin ℓ, trajectory i = (NathansonP12.sumset A (i.val + 1)).card) ↔\n    (∃ b : ℕ, 2 ≤ b ∧ b ≤ ℓ + 1 ∧\n      ∀ i : Fin ℓ, trajectory i = NathansonP12.trajectoryEntry (i.val + 1) b)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b5320dc72e7e1c6c655e526b05f72fbc15974765",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses exact membership in the trajectory range using one bounded parameter, with an explicit binomial formula at each coordinate.",
+      "credit": "Melvyn B. Nathanson poses Problem 12 in §7, p. 17 of arXiv:2411.02365v5. His proof of Theorem 9 in §6, pp. 15–16 counts every sumset of a fixed normalized triple and provides the family {0,1,b}. The trajectory formula follows by applying that count with the same parameter at all steps.",
+      "motivation": "A set of possible sizes at one step does not specify which sizes can occur together. This calculation describes all compatible initial sequences for three-element integer sets.",
+      "statement": "Compute the set $R^{\\sharp}_{\\mathbb Z}(\\ell,3)$ of all initial trajectories $(|A|,|2A|,\\ldots,|\\ell A|)$ of three-element sets $A\\subseteq\\mathbb Z$ for every integer $\\ell\\ge 4$. Show that\n\n$$\nR^{\\sharp}_{\\mathbb Z}(\\ell,3)\n = \\bigl\\{(f_b(1),\\ldots,f_b(\\ell))\\ \\bigm|\\ b\\in\\mathbb Z,\\ 2\\le b\\le\\ell+1\\bigr\\},\n\\qquad\nf_b(h)=\\binom{h+2}{2}-\\binom{\\max(0,h+2-b)}{2}.\n$$",
+      "title": "Nathanson’s Problem 12 on initial sumset-size trajectories of three integers"
+    },
+    "zh": {
+      "contribution": "Lean 以同一个有界参数和逐项的二项式公式，精确刻画哪些序列能由一个三元整数集实现。",
+      "credit": "Melvyn B. Nathanson 在 arXiv:2411.02365v5 第 7 节第 17 页提出问题 12。第 6 节第 15–16 页定理 9 的证明计算固定归一化三元集的各步和集大小，并给出见证族 {0,1,b}。对各步共用同一参数即得轨迹公式。",
+      "motivation": "单步可达的和集大小无法确定各步大小如何共同出现。三元整数集的初始轨迹给出了同一集合可实现的全部大小序列。",
+      "statement": "对每个整数 $\\ell\\ge 4$，求三元整数集 $A\\subseteq\\mathbb Z$ 的所有初始轨迹 $(|A|,|2A|,\\ldots,|\\ell A|)$ 所成的集合 $R^{\\sharp}_{\\mathbb Z}(\\ell,3)$。证明\n\n$$\nR^{\\sharp}_{\\mathbb Z}(\\ell,3)\n = \\bigl\\{(f_b(1),\\ldots,f_b(\\ell))\\ \\bigm|\\ b\\in\\mathbb Z,\\ 2\\le b\\le\\ell+1\\bigr\\},\n\\qquad\nf_b(h)=\\binom{h+2}{2}-\\binom{\\max(0,h+2-b)}{2}.\n$$",
+      "title": "Nathanson 关于三元整数集初始和集大小轨迹的问题 12"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-110827-8294-NathansonThreeElementSumsetTrajectories",
+  "review_scope": {
+    "boundary_cases": "The smallest length is four, the first size is three, and the final index gives step ℓ. The correction term vanishes whenever b≥h+1, including when the truncated upper binomial argument is zero.",
+    "correspondence": {
+      "conclusion": "The possible trajectories are exactly the binomial sequences f_b(1), …, f_b(ℓ) with a single b in [2,ℓ+1]. Membership in both directions is required.",
+      "correspondence": "The index i.val + 1 enumerates the paper steps. Nat.choose implements the two binomial terms with truncation under natural subtraction. For a normalized triple, capping its maximum at ℓ+1 preserves all coordinates, and each bounded parameter is realized by {0,1,b}.",
+      "definitions": "The ordinary h-fold sumset allows repeated elements and counts distinct resulting sums. A trajectory is the sequence of sizes through h=ℓ from a single triple.",
+      "hypotheses": "Length ℓ is an integer at least four and the realizing set is any finite subset of ℤ of cardinality three. The formula parameters are all integers b in [2,ℓ+1].",
+      "reviewer": "site-review-r7iptZg7g092bd97DHCVN5U6Hj7JoLPy6tJHIizEjwo",
+      "scope": "Problem 12 concerns initial trajectories of triples over ℤ. Theorem 9 states the single-coordinate range and its proof supplies the joint counting formula. Problem 13 ranges over general fixed cardinality and Problems 14–17 impose selected sizes.",
+      "source_statement": "arXiv:2411.02365v5, §7, p. 17, Problem 12 and the definition of the initial trajectory range. Section 1, p. 1 defines ordinary sumsets. Section 6, pp. 15–16 gives the counting argument in the proof of Theorem 9."
+    },
+    "dependencies": "The frozen target uses Mathlib pointwise Finset addition, Finset.card and Nat.choose. Its mathematical correspondence uses affine normalization, coprime remainder reduction and the finite count in Nathanson’s proof of Theorem 9.",
+    "domains": "Finset ℤ ranges over finite integer sets. Cardinalities, lengths and normalized maxima are natural. Fin ℓ → ℕ encodes the candidate sequences and the shift i.val + 1 gives exactly the positive steps through ℓ.",
+    "nonvacuity": "The length-four trajectories (3,5,7,9) and (3,6,10,15) are both realized, by {0,1,2} and {0,1,5}. All parameters are witnessed by triples with middle element one.",
+    "preparer": "site-publication-b5320dc72e7e1c6c655e526b05f72fbc15974765",
+    "reviewer": "site-review-r7iptZg7g092bd97DHCVN5U6Hj7JoLPy6tJHIizEjwo",
+    "source_sha256": "4c7aa1f45b9f70cceb525c4be09065f76a31c2c03d58b0591edc420c20c1ef4b",
+    "target_digest": "89da24bd9aaa932108ddafbf0b21d4c65e40d075b3fc8bfcc36095ff2bcc6641"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "arXiv:2411.02365v5, §7, Problem 12, p. 17. The counting argument is in §6, proof of Theorem 9, pp. 15–16.",
+    "path": "README.md",
+    "prior_credit": "Melvyn B. Nathanson poses the trajectory calculation in Problem 12. The proof of Theorem 9 in the same version gives the answer. Translate a triple and divide its two positive entries by their greatest common divisor to obtain {0,a,b} with 0<a<b and gcd(a,b)=1, preserving every sumset size. Nathanson counts the unique representations xa+yb with 0≤x<b, 0≤y and x+y≤h. Subtracting the pairs with x≥b from all nonnegative pairs with x+y≤h gives the stated formula for the same b at every h. For h≤ℓ, every b≥ℓ+1 yields the same sizes as b=ℓ+1. The triples {0,1,b} realize all parameters from 2 through ℓ+1.",
+    "revision": "b5320dc72e7e1c6c655e526b05f72fbc15974765",
+    "sha256": "4c7aa1f45b9f70cceb525c4be09065f76a31c2c03d58b0591edc420c20c1ef4b"
+  },
+  "source_digest": "4c7aa1f45b9f70cceb525c4be09065f76a31c2c03d58b0591edc420c20c1ef4b",
+  "sources": {
+    "README.md": {
+      "sha256": "4c7aa1f45b9f70cceb525c4be09065f76a31c2c03d58b0591edc420c20c1ef4b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.Data.Nat.Choose.Basic\n\nopen scoped Pointwise\n\n/-- The ordinary iterated sumset, with the empty sum at zero. -/\ndef NathansonP12.sumset (A : Finset ℤ) : ℕ → Finset ℤ\n  | 0 => {0}\n  | h + 1 => NathansonP12.sumset A h + A\n\n/-- The size at step h for a normalized triple with largest element b. -/\ndef NathansonP12.trajectoryEntry (h b : ℕ) : ℕ :=\n  Nat.choose (h + 2) 2 - Nat.choose (h + 2 - b) 2\n\n/-- Nathanson's Problem 12, using the counting formula from Theorem 9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (ℓ : ℕ), 4 ≤ ℓ → ∀ trajectory : Fin ℓ → ℕ,\n    (∃ A : Finset ℤ, A.card = 3 ∧\n      ∀ i : Fin ℓ, trajectory i = (NathansonP12.sumset A (i.val + 1)).card) ↔\n    (∃ b : ℕ, 2 ≤ b ∧ b ≤ ℓ + 1 ∧\n      ∀ i : Fin ℓ, trajectory i = NathansonP12.trajectoryEntry (i.val + 1) b)\n",
+    "state": "preparing",
+    "target_digest": "89da24bd9aaa932108ddafbf0b21d4c65e40d075b3fc8bfcc36095ff2bcc6641"
+  },
+  "target_id": "proposition"
+}
