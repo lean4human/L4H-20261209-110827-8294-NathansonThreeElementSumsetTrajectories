@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The auxiliary zero-fold sumset is {0}. At the first target coordinate the identity 0 + a = a gives 1A = A and cardinality three.",
+      "clause": "ordinary-sumset",
+      "conclusion": "Starting from the empty sum 0, induction on h identifies the recursive Finset with the set of sums of exactly h elements of A.",
+      "definitions": "Pointwise addition takes all x + a with x in the previous sumset and a in A. Finset keeps each distinct sum once and allows reuse of the same summand.",
+      "dependencies": "Mathlib pointwise Finset addition and addition in ℤ give the recursion and Finset.card counts its distinct elements.",
+      "hypotheses": "The target uses the operation only for h ≥ 1 on sets of three distinct integers. No sign or diameter restriction is imposed on the original set A.",
+      "nonvacuity": "For A = {0,1,2}, 2 + 2 is a permitted sum and 0 + 2 and 1 + 1 contribute only one value. The ordinary doubled set is {0,1,2,3,4}.",
+      "quantifiers": "For every finite integer set A and each positive h, the sumset is obtained from h selections from that set.",
+      "scope_and_credit": "Nathanson defines the ordinary h-fold sumset in §1, p. 1. His distinct-summand variant is a separate operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-four case is included. The first and last Fin ℓ indices map to sumset steps 1 and ℓ respectively.",
+      "clause": "length-and-coordinate-domain",
+      "conclusion": "The universal membership equivalence decides which candidate trajectories lie in the source range. Natural sequences containing zero are excluded by the realized-size conditions.",
+      "definitions": "Fin ℓ indices have values 0 through ℓ−1. Sending i to i.val + 1 gives the corresponding paper index h running from 1 through ℓ.",
+      "dependencies": "Fin and natural arithmetic enumerate the finite index interval. Integer sumsets and their Finset cardinalities produce natural-valued entries.",
+      "hypotheses": "The source bound ℓ ≥ 4 ensures that replacing positive integer lengths by naturals keeps the entire requested domain.",
+      "nonvacuity": "At length four the tuple (3,5,7,9) comes from {0,1,2}. An all-zero function is a candidate and fails the membership test.",
+      "quantifiers": "The target ranges over every integer length ℓ at least four and over every candidate length-ℓ sequence of natural numbers.",
+      "scope_and_credit": "Section 7, pp. 16–17, defines the initial sequence and Problem 12 fixes k = 3 and ℓ ≥ 4. The paper lists the length-three case separately on p. 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first coordinate is always three. Sorting and subtracting the smallest element and then dividing the two differences by their positive gcd preserves every cardinality via the map x ↦ h·min(A) + gcd·x on the h-fold sumsets.",
+      "clause": "single-realizing-triple",
+      "conclusion": "The left side of the equivalence holds exactly when the candidate trajectory is κℓ(A) for some three-element integer set.",
+      "definitions": "A Finset ℤ of cardinality three is an unordered triple of distinct integers. Each coordinate is the size of its ordinary sumset at step i.val + 1.",
+      "dependencies": "Finset.card expresses both the triple size and the coordinate sizes. Pointwise addition supplies the common family of sumsets.",
+      "hypotheses": "The witness can be any set of three integers, including sets containing negatives or having a nontrivial common divisor of differences.",
+      "nonvacuity": "The triple {−5,−3,−1} gives the same initial trajectory as {0,1,2}. Each h-fold cardinality is 2h + 1.",
+      "quantifiers": "The existential set A is selected before all coordinate indices i, so its witness is shared by the full trajectory.",
+      "scope_and_credit": "Nathanson defines the range using a single κℓ(A) in §7, p. 17. The normalization used to calculate each trajectory is in the proof of Theorem 9, p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At b=h+1 the second argument is 1, and for b≥h+2 it is 0. Both binomial values vanish, as the count has no pair with x≥b.",
+      "clause": "binomial-entry",
+      "conclusion": "There are choose(h+2,2) nonnegative pairs x,y with x+y≤h. Excluding x≥b removes choose(max(0,h+2−b),2) pairs, by subtracting b from x whenever b≤h.",
+      "definitions": "Lean natural subtraction gives max(0,h+2−b) as the lower binomial argument. The subtracted binomial is at most the first because its upper argument is at most h+2.",
+      "dependencies": "Nat.choose supplies the finite pair counts. Division with remainder reduces x modulo b and increases y by qa, which decreases x+y by q(b−a). Coprimality gives uniqueness because b divides the difference of the two reduced x values.",
+      "hypotheses": "Counting uses a normalized triple {0,a,b} with 0<a<b and gcd(a,b)=1. Those conditions enable reduction to a unique xa+yb with 0≤x<b and 0≤y≤h−x.",
+      "nonvacuity": "At h=4 the choices b=2,3,4,5 give the respective counts 9,12,14,15. The difference remains positive throughout the specified domain.",
+      "quantifiers": "For each positive step h and each normalized maximum b ≥ 2 the same counting expression applies, with b fixed by the triple.",
+      "scope_and_credit": "Nathanson obtains the fixed-triple count in the proof of Theorem 9, pp. 15–16. The displayed sum over x on p. 16 counts only admissible pairs, so x>h contributes zero under the immediately following saturation convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are b=2, which gives f_b(h)=2h+1, and b=ℓ+1, which gives choose(h+2,2) for every h≤ℓ. Every larger normalized maximum has the latter initial trajectory.",
+      "clause": "exact-trajectory-range",
+      "conclusion": "Forward, a realizing triple supplies one capped b for all coordinates. Backward, a permitted b supplies the single realizing triple {0,1,b}, which is already normalized and has the stated count at all steps.",
+      "definitions": "The equivalence expresses set equality by membership. The left side encodes the source range and the right side encodes the family of explicit functions h ↦ f_b(h).",
+      "dependencies": "The proof uses the fixed-triple count, saturation for b≥h+1, and the explicit coprime witnesses with middle element one. The target needs only the finite sumset and binomial definitions.",
+      "hypotheses": "A normalized maximum b₀ is at least two. Replace it by min(b₀,ℓ+1). If it was larger than ℓ+1, both original and truncated parameters have zero correction at every h≤ℓ.",
+      "nonvacuity": "At ℓ=4 the four witness triples {0,1,b} for b=2,3,4,5 give (3,5,7,9), (3,6,9,12), (3,6,10,14) and (3,6,10,15).",
+      "quantifiers": "For every admissible length and candidate trajectory, the right side chooses a single b in the finite interval before checking all indices.",
+      "scope_and_credit": "Nathanson poses Problem 12 in §7, p. 17. The exact trajectory range follows from his fixed-triple calculation and witness family in the proof of Theorem 9, pp. 15–16. Its equation (23) gives the projection to one coordinate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "774a0ee680fc11c397094b7f61f3276717e50eff288cf09953d6c4ae9e60099b",
+  "repository": "lean4human/L4H-20261209-110827-8294-NathansonThreeElementSumsetTrajectories",
+  "reviewer_operation": "site-review-r7iptZg7g092bd97DHCVN5U6Hj7JoLPy6tJHIizEjwo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README restates the entire calculation asked in Nathanson’s Problem 12 and gives the explicit answer implicit in the proof of Theorem 9. The Lean recursion matches the ordinary sumset from §1, with {0} as the auxiliary zero-fold sumset. Section 7 uses one finite set of three integers for all entries of each initial sequence of length ℓ≥4, as expressed by the left side and the shift from Fin ℓ to positive steps. To obtain the forward implication, write a sorted triple as m+d{0,a,b₀} with d positive and gcd(a,b₀)=1. The map t↦hm+dt preserves the h-fold cardinality for each h. The proof of Theorem 9 counts pairs x,y with 0≤x<b₀, 0≤y, and x+y≤h, so excluding x≥b₀ from the full triangle gives the two binomial terms. For h≤ℓ, capping b₀ at ℓ+1 preserves the correction simultaneously at every step. For the reverse implication, {0,1,b} has three distinct elements and supplies every entry for that b. This recovers the exact set equality and its hypotheses. Theorem 9 has a single-coordinate statement and its proof provides the count used here. The target’s written-result attribution credits Nathanson for the problem and this calculation.",
+  "source_digest": "4c7aa1f45b9f70cceb525c4be09065f76a31c2c03d58b0591edc420c20c1ef4b",
+  "target_id": "proposition"
+}
